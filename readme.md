@@ -13,9 +13,9 @@ Para utilizar o Painel de Ações GAM, é necessário que você esteja usando Wi
 ### Como usar?
 
 Para usar o Painel de Ações GAM, basta:
-- Fazer o download ou o git clone deste projeto;
-- Abrir o Powershell e navegar até a pasta onde se encontra o projeto;
-- Rodar o projeto com: 
+- [ ] Fazer o download ou o git clone deste projeto;
+- [ ] Abrir o Powershell e navegar até a pasta onde se encontra o projeto;
+- [ ] Rodar o projeto com: 
 ```
 ./Painel_GAM_WF_v3
 ```

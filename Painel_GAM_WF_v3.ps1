@@ -24,7 +24,7 @@ $progressBar.Size = "545, 20"
 $progressBar.Style = "Continuous"
 $form.Controls.Add($progressBar)
 
-# --- Bot�o Parar A��o ---
+# --- Botão Parar Ação ---
 $global:pararProcesso = $false
 $btnStop = New-Object System.Windows.Forms.Button
 $btnStop.Text = "PARAR AÇÃO"
@@ -47,8 +47,6 @@ $lblS1 = New-Object System.Windows.Forms.Label
 $lblS1.Text = "Redefinir senha para:"; $lblS1.Location = "20,20"; $lblS1.AutoSize = $true
 $tabSenha.Controls.Add($lblS1)
 
-# Busca a senha do config.ini ou usa vazio se não encontrar
-# Busca a senha do config.ini de forma segura
 $configPath = Join-Path $PSScriptRoot "config.ini"
 $defaultPass = ""
 
@@ -61,7 +59,6 @@ if (Test-Path $configPath) {
     }
 }
 
-# Agora o campo de texto usa a variável
 $txtSenhaValor = New-Object System.Windows.Forms.TextBox
 $txtSenhaValor.Text = $defaultPass # <-- Senha lida do arquivo externo
 $txtSenhaValor.Location = "20,40"
@@ -155,16 +152,16 @@ $btnRunCheck = New-Object System.Windows.Forms.Button
 $btnRunCheck.Text = "INICIAR VERIFICAÇÃO DE E-MAILS"; $btnRunCheck.Location = "20,280"; $btnRunCheck.Size = "540,50"; $btnRunCheck.BackColor = "Gold"; $btnRunCheck.Font = New-Object System.Drawing.Font("Arial", 10, [System.Drawing.FontStyle]::Bold)
 $tabCheck.Controls.Add($btnRunCheck)
 
-# --- LÓGICA DE DRAG & DROP (Geral) ---
 $dragHandler = { if ($_.Data.GetDataPresent([Windows.Forms.DataFormats]::FileDrop)) { $_.Effect = "Copy" } }
 $dropHandler = { param($target) $target.Text = ($_.Data.GetData([Windows.Forms.DataFormats]::FileDrop))[0] }
 
+# --- LÓGICA DE SELEÇÃO DE ARQUIVO DRAG AND DROP ---
 $txtPathSenha.Add_DragEnter($dragHandler); $txtPathSenha.Add_DragDrop({ $dropHandler.Invoke($txtPathSenha) })
 $txtPathUO.Add_DragEnter($dragHandler); $txtPathUO.Add_DragDrop({ $dropHandler.Invoke($txtPathUO) })
 $txtPathDes.Add_DragEnter($dragHandler); $txtPathDes.Add_DragDrop({ $dropHandler.Invoke($txtPathDes) })
 $txtPathCheck.Add_DragEnter($dragHandler); $txtPathCheck.Add_DragDrop({ $dropHandler.Invoke($txtPathCheck) })
 
-# --- LÓGICA DE SELEÇÃO DE ARQUIVO (Geral) ---
+# --- LÓGICA DE SELEÇÃO DE ARQUIVO ---
 $btnSelSenha.Add_Click({ $d = New-Object System.Windows.Forms.OpenFileDialog; $d.Filter = "CSV|*.csv"; if($d.ShowDialog() -eq "OK") { $txtPathSenha.Text = $d.FileName } })
 $btnSelUO.Add_Click({ $d = New-Object System.Windows.Forms.OpenFileDialog; $d.Filter = "CSV|*.csv"; if($d.ShowDialog() -eq "OK") { $txtPathUO.Text = $d.FileName } })
 $btnSelDes.Add_Click({ $d = New-Object System.Windows.Forms.OpenFileDialog; $d.Filter = "CSV|*.csv"; if($d.ShowDialog() -eq "OK") { $txtPathDes.Text = $d.FileName } })
